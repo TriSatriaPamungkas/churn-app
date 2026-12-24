@@ -56,7 +56,7 @@ seluruh perhitungan prediksi dilakukan aplikasi Next.js dari parameter di JSON.
 
 ## API
 
-`POST /api/predict` dengan body JSON berisi 19 fitur, misalnya:
+`POST /api/predict` dengan body JSON berisi 19 fitur, yaitu:
 
 ```json
 { "Tenure Months": 2, "Monthly Charges": 70.7, "Total Charges": 151.65, "Gender": "Female",
