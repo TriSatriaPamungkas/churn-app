@@ -1,26 +1,102 @@
 @import "tailwindcss";
 
+/* Token warna: satu ramp netral (graphite) + satu aksen biru petrol dari dunia jaringan operator.
+   Merah/hijau hanya untuk makna: menaikkan/menurunkan risiko. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --kanvas: #fafafa;
+  --kartu: #ffffff;
+  --naik: #f4f4f5;
+  --garis: rgb(23 23 23 / 0.08);
+  --garis-kuat: rgb(23 23 23 / 0.16);
+  --teks: #171717;
+  --teks-2: #525252;
+  --teks-3: #737373;
+  --aksen: #0e7490;
+  --aksen-tekan: #0b5e75;
+  --pada-aksen: #ffffff;
+  --risiko: #dc2626;
+  --risiko-latar: #fef2f2;
+  --aman: #16a34a;
+  --aman-latar: #f0fdf4;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --kanvas: #141415;
+    --kartu: #19191b;
+    --naik: #232325;
+    --garis: rgb(237 237 237 / 0.08);
+    --garis-kuat: rgb(237 237 237 / 0.16);
+    --teks: #ededed;
+    --teks-2: #a1a1a6;
+    --teks-3: #85858b;
+    --aksen: #5fb3c6;
+    --aksen-tekan: #7cc3d3;
+    --pada-aksen: #0f1416;
+    --risiko: #e5484d;
+    --risiko-latar: #2a1415;
+    --aman: #4cc38a;
+    --aman-latar: #12221a;
   }
 }
 
+@theme inline {
+  --color-kanvas: var(--kanvas);
+  --color-kartu: var(--kartu);
+  --color-naik: var(--naik);
+  --color-garis: var(--garis);
+  --color-garis-kuat: var(--garis-kuat);
+  --color-teks: var(--teks);
+  --color-teks-2: var(--teks-2);
+  --color-teks-3: var(--teks-3);
+  --color-aksen: var(--aksen);
+  --color-aksen-tekan: var(--aksen-tekan);
+  --color-pada-aksen: var(--pada-aksen);
+  --color-risiko: var(--risiko);
+  --color-risiko-latar: var(--risiko-latar);
+  --color-aman: var(--aman);
+  --color-aman-latar: var(--aman-latar);
+  --font-sans: var(--huruf, var(--font-plex-sans)), system-ui, sans-serif;
+  --font-mono: var(--huruf-mono, var(--font-plex-mono)), ui-monospace, monospace;
+  --font-judul: var(--huruf-judul, var(--huruf, var(--font-plex-sans))), system-ui, sans-serif;
+  --font-angka: var(--huruf-angka, var(--huruf, var(--font-plex-sans))), system-ui, sans-serif;
+  --radius-kartu: var(--r-kartu, 16px);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--kanvas);
+  color: var(--teks);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--aksen);
+  outline-offset: 2px;
+}
+/* Judul langkah yang difokuskan lewat kode (untuk pembaca layar) tidak perlu cincin fokus */
+[tabindex="-1"]:focus-visible { outline: none; }
+
+/* ===== Tema A: formulir layanan (tampilan halaman utama) =====
+   Tema mengganti token warna, huruf, dan bentuk kontrol di dalam pembungkus .tema-a.
+   CSS di bawah ini tidak berada di layer Tailwind, sehingga mengalahkan kelas utilitas pada komponen bersama. */
+
+/* A: formulir layanan. Terang seperti kertas formulir, judul serif, garis tinta tipis. */
+.tema-a {
+  color-scheme: light;
+  --kanvas: #f6f4ef; --kartu: #ffffff; --naik: #efece5;
+  --garis: rgb(28 27 25 / 0.10); --garis-kuat: rgb(28 27 25 / 0.22);
+  --teks: #1c1b19; --teks-2: #4a4743; --teks-3: #6b6661;
+  --aksen: #0f766e; --aksen-tekan: #0b5d57; --pada-aksen: #ffffff;
+  --risiko: #b42318; --risiko-latar: #fdf0ee; --aman: #18794e; --aman-latar: #edf7f1;
+  --huruf: var(--font-atkinson); --huruf-judul: var(--font-serif); --huruf-angka: var(--font-serif);
+  --r-kartu: 6px;
+}
+.tema-a .opsi { border-radius: 4px; background: var(--kartu); }
+.tema-a .opsi[data-aktif] { background: var(--kartu); box-shadow: inset 4px 0 0 var(--aksen); }
+.tema-a .kotak-isian { border-radius: 4px; border-width: 0 0 2px 0; background: transparent; padding-left: 0; }
+.tema-a .judul-halaman { font-weight: 600; letter-spacing: 0; text-transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tema-a * { transition: none !important; }
 }

@@ -1,0 +1,9 @@
+{
+  "skenario": "S1",
+  "jumlah_sampel": 50,
+  "selisih_maksimum": 1.5543122344752192e-15,
+  "label_sama": 50,
+  "batas": 0.000001,
+  "lolos": true,
+  "waktu_uji": "2026-12-21T10:23:05.725Z"
+}

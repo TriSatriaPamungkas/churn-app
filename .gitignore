@@ -39,3 +39,22 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# berkas agen AI dan konfigurasi lokal Claude (tidak ikut repo)
+AGENTS.md
+AGENT.md
+agents.md
+agent.md
+CLAUDE.md
+CLAUDE.local.md
+claude.md
+**/AGENTS.md
+**/CLAUDE.md
+.claude/
+
+# mockup statis lama (bukan bagian aplikasi)
+/mockup/
+
+# draf perbandingan tampilan: hanya lokal, tidak ikut repo
+/src/app/draf-*/
+/src/draf-lokal/
